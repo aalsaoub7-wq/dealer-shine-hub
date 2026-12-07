@@ -13,9 +13,10 @@ serve(async (req) => {
   }
 
   try {
-    const REMOVEBG_API_KEY = Deno.env.get('REMOVEBG_API_KEY');
-    if (!REMOVEBG_API_KEY) {
-      throw new Error('REMOVEBG_API_KEY is not set');
+    const PIXIAN_API_ID = Deno.env.get('PIXIAN_API_ID');
+    const PIXIAN_API_SECRET = Deno.env.get('PIXIAN_API_SECRET');
+    if (!PIXIAN_API_ID || !PIXIAN_API_SECRET) {
+      throw new Error('PIXIAN_API_ID/PIXIAN_API_SECRET is not set');
     }
 
     const { imageUrl } = await req.json();
@@ -36,14 +37,14 @@ serve(async (req) => {
 
     // Create form data for Remove.bg API
     const formData = new FormData();
-    formData.append('image_file', imageBlob, 'logo.png');
-    formData.append('size', 'auto');
+    formData.append('image', imageBlob, 'logo.png');
+    formData.append('output.format', 'png');
 
-    // Call Remove.bg API to remove background
-    const removebgResponse = await fetch('https://api.remove.bg/v1.0/removebg', {
+    // Pixian.AI (switched from Remove.bg)
+    const removebgResponse = await fetch('https://api.pixian.ai/api/v2/remove-background', {
       method: 'POST',
       headers: {
-        'X-Api-Key': REMOVEBG_API_KEY,
+        'Authorization': 'Basic ' + btoa(`${PIXIAN_API_ID}:${PIXIAN_API_SECRET}`),
       },
       body: formData,
     });

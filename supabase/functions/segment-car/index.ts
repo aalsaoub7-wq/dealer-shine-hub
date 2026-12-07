@@ -14,13 +14,14 @@ serve(async (req) => {
 
   try {
     // Remove.bg API (switched from PhotoRoom - keep PhotoRoom code commented for rollback)
-    const REMOVEBG_API_KEY = Deno.env.get("REMOVEBG_API_KEY");
+    const PIXIAN_API_ID = Deno.env.get("PIXIAN_API_ID");
+    const PIXIAN_API_SECRET = Deno.env.get("PIXIAN_API_SECRET");
     // const PHOTOROOM_API_KEY = Deno.env.get("PHOTOROOM_API_KEY");
     const SUPABASE_URL = Deno.env.get("SUPABASE_URL");
     const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
 
-    if (!REMOVEBG_API_KEY) {
-      throw new Error("REMOVEBG_API_KEY is not configured");
+    if (!PIXIAN_API_ID || !PIXIAN_API_SECRET) {
+      throw new Error("PIXIAN_API_ID/PIXIAN_API_SECRET is not configured");
     }
     if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
       throw new Error("Supabase credentials not configured");
@@ -43,13 +44,14 @@ serve(async (req) => {
 
     // Call Remove.bg API to remove background
     const segmentFormData = new FormData();
-    segmentFormData.append("image_file", imageFile);
-    segmentFormData.append("size", "full"); // Full quality up to 25MP
+    segmentFormData.append("image", imageFile);
+    segmentFormData.append("output.format", "png");
 
-    const response = await fetch("https://api.remove.bg/v1.0/removebg", {
+    // Pixian.AI (switched from Remove.bg)
+    const response = await fetch("https://api.pixian.ai/api/v2/remove-background", {
       method: "POST",
       headers: {
-        "X-Api-Key": REMOVEBG_API_KEY,
+        "Authorization": "Basic " + btoa(`${PIXIAN_API_ID}:${PIXIAN_API_SECRET}`),
       },
       body: segmentFormData,
     });
