@@ -21,6 +21,7 @@ export type Database = {
           ip_address: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -75,6 +76,7 @@ export type Database = {
           wayke_client_id: string | null
           wayke_client_secret: string | null
         }
+        ComputedFields: never
         Insert: {
           background_prompt?: string
           background_template_id?: string | null
@@ -186,6 +188,7 @@ export type Database = {
           unlock_code: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -231,6 +234,7 @@ export type Database = {
           stripe_reported_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           car_id?: string | null
           company_id: string
@@ -307,6 +311,7 @@ export type Database = {
           state: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           blocket_ad_id?: string | null
           blocket_store_id?: string | null
@@ -366,6 +371,7 @@ export type Database = {
           vin: string | null
           year: number
         }
+        ComputedFields: never
         Insert: {
           color?: string | null
           company_id: string
@@ -439,6 +445,7 @@ export type Database = {
           trial_images_used: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           employee_invite_code?: string | null
@@ -469,6 +476,7 @@ export type Database = {
           email: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           email: string
@@ -491,6 +499,7 @@ export type Database = {
           used_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -534,6 +543,7 @@ export type Database = {
           watermark_x: number | null
           watermark_y: number | null
         }
+        ComputedFields: never
         Insert: {
           car_id: string
           created_at?: string | null
@@ -595,6 +605,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -632,6 +643,7 @@ export type Database = {
           title: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           expires_at?: string | null
@@ -689,6 +701,7 @@ export type Database = {
           used_at: string | null
           used_by: string | null
         }
+        ComputedFields: never
         Insert: {
           checkout_url?: string | null
           code: string
@@ -726,6 +739,7 @@ export type Database = {
           stripe_subscription_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           company_id: string
           created_at?: string
@@ -783,6 +797,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           edited_images_cost?: number
@@ -814,6 +829,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           company_id: string
           created_at?: string | null
@@ -851,6 +867,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           company_id: string
           created_at?: string | null
@@ -897,6 +914,7 @@ export type Database = {
           updated_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           email_code_expires_at?: string | null
@@ -940,6 +958,7 @@ export type Database = {
           updated_at: string | null
           wayke_vehicle_id: string | null
         }
+        ComputedFields: never
         Insert: {
           car_id: string
           created_at?: string | null
@@ -981,6 +1000,7 @@ export type Database = {
           employee_invite_code: string | null
           id: string | null
         }
+        ComputedFields: never
         Insert: {
           employee_invite_code?: string | null
           id?: string | null
@@ -996,6 +1016,7 @@ export type Database = {
           id: string | null
           url: string | null
         }
+        ComputedFields: never
         Insert: {
           id?: string | null
           url?: string | null
@@ -1028,6 +1049,7 @@ export type Database = {
           share_token: string | null
           title: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           expires_at?: string | null
@@ -1079,6 +1101,7 @@ export type Database = {
           id: string | null
           is_used: boolean | null
         }
+        ComputedFields: never
         Insert: {
           code?: string | null
           company_name?: string | null
@@ -1095,9 +1118,18 @@ export type Database = {
       }
     }
     Functions: {
-      cleanup_expired_reset_tokens: { Args: never; Returns: undefined }
-      generate_reset_token: { Args: never; Returns: string }
-      generate_share_token: { Args: never; Returns: string }
+      cleanup_expired_reset_tokens: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      generate_reset_token: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
+      generate_share_token: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       get_user_company_id: { Args: { _user_id: string }; Returns: string }
       has_role: {
         Args: {
@@ -1134,12 +1166,12 @@ export type Tables<
   DefaultSchemaTableNameOrOptions extends
     | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
         DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -1163,11 +1195,11 @@ export type TablesInsert<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -1188,11 +1220,11 @@ export type TablesUpdate<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -1213,11 +1245,11 @@ export type Enums<
   DefaultSchemaEnumNameOrOptions extends
     | keyof DefaultSchema["Enums"]
     | { schema: keyof DatabaseWithoutInternals },
-  EnumName extends DefaultSchemaEnumNameOrOptions extends {
+  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaEnumNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -1230,11 +1262,11 @@ export type CompositeTypes<
   PublicCompositeTypeNameOrOptions extends
     | keyof DefaultSchema["CompositeTypes"]
     | { schema: keyof DatabaseWithoutInternals },
-  CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
-    : never = never,
+    : never) = never,
 > = PublicCompositeTypeNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
