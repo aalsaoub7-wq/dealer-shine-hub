@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796644349194,
+      "tag": "0000_scope_car_photos_update_delete",
+      "breakpoints": true
+    }
+  ]
+}
